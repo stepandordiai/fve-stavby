@@ -7,6 +7,7 @@ import ScrollToTop from "@/utils/ScrollToTop";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import { setRequestLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/next";
 import "@/scss/globals.scss";
 
 const quicksand = Quicksand({
@@ -48,6 +49,7 @@ export default async function RootLayout({
 					{children}
 					<Footer />
 				</NextIntlClientProvider>
+				<Analytics />
 			</body>
 		</html>
 	);
