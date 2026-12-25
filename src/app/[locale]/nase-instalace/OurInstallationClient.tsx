@@ -72,11 +72,25 @@ export default function OurInstallationClient() {
 	const [slider, setSlider] = useState(false);
 	const [imageIndex, setImageIndex] = useState(0);
 	const [fullScreenActive, setFullScreenActive] = useState(false);
+	const [isTouch, setIsTouch] = useState(false);
+
+	useEffect(() => {
+		setIsTouch(isTouchDevice());
+	}, []);
+
+	useEffect(() => {
+		if (!slider) return;
+
+		document.body.style.overflow = "hidden";
+
+		return () => {
+			document.body.style.overflow = "";
+		};
+	}, [slider]);
 
 	const showSlider = (index: number) => {
 		setSlider(true);
 		setImageIndex(index);
-		document.body.style.overflow = "hidden";
 	};
 
 	const handleSlider = (value: number) => {
@@ -90,20 +104,16 @@ export default function OurInstallationClient() {
 	};
 
 	const hideSlider = () => {
+		if (document.fullscreenElement) document.exitFullscreen();
 		setSlider(false);
-		document.body.style.overflow = "auto";
 	};
 
 	// TODO:
 	const toggleFullScreenBtn = () => {
-		const fullScreen = fullScreenRef.current;
-
-		if (!document.fullscreenElement && fullScreen) {
-			fullScreen.requestFullscreen();
-			setFullScreenActive(true);
-		} else {
+		if (document.fullscreenElement) {
 			document.exitFullscreen();
-			setFullScreenActive(false);
+		} else {
+			fullScreenRef.current?.requestFullscreen();
 		}
 	};
 
@@ -266,9 +276,9 @@ export default function OurInstallationClient() {
 				<div className="img-slider-footer">
 					<button
 						onClick={toggleFullScreenBtn}
-						className={`img-slider__expand-btn ${
-							isTouchDevice() ? "img-slider__expand-btn--hide" : ""
-						}`}
+						className={classNames("img-slider__expand-btn", {
+							"img-slider__expand-btn--hide": isTouch,
+						})}
 					>
 						{fullScreenActive ? (
 							<svg
